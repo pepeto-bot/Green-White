@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>White &amp; Green</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="White &amp; Green transforme les tenues de ski réformées des moniteurs ESF en vêtements et accessoires de golf premium, personnalisés pour les clubs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Système « club-house feutré », version beige (voir docs/DESIGN.md).
+   Layout : site en pages (routage par #), accueil synthétique sur l'image paysage W&G plein écran.
+   Composition éditoriale sans blocs : images qui débordent jusqu'au bord de l'écran ou chevauchent la section voisine,
+   texte posé sur les photos ou à côté, chiffres flottants, galerie horizontale, grandes phrases seules.
+   Beige en couleur principale ; bleu marine en secondaire (texte, boutons, bandeaux, pied de page) ; laiton en accent ; vert feutre réservé au devis.
+   Look unique assumé (clair), indépendant du thème du lecteur. */
+:root{
+  --sable:#E6DCCB;
+  --lin:#DBCDB5;
+  --ivoire:#F3EEE5;
+  --papier:#FAF7F1;
+  --nuit:#0B1324;
+  --marine:#142140;
+  --encre:#0E1A33;
+  --encre-douce:#4A5468;
+  --laiton:#A88A55;
+  --laiton-txt:#6A5328;
+  --laiton-clair:#D4BC8A;
+  --feutre:#1E3A2B;
+  --filet:rgba(14,26,51,.16);
+  --voile:rgba(230,220,203,.94);
+
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  --fs-h2:clamp(2.5rem,5vw,4.25rem);
+  --fs-lead:clamp(1.1rem,1.4vw,1.25rem);
+  --fs-body:1.0625rem;
+  --fs-kicker:.7rem;
+  --section:clamp(96px,11vw,160px);
+  --lift:clamp(120px,14vw,240px);
+  --edge:max(20px,env(safe-area-inset-left,0px));
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:light;
+}
+@media (min-width:760px){ :root{--edge:max(48px,calc((100vw - 1320px) / 2 + 48px))} }
+
+/* Surfaces : chaque section choisit son fond, les composants lisent ces variables */
+.s-sable,.s-ivoire{--fg:var(--encre);--fg-soft:var(--encre-douce);--fg-faint:var(--encre-douce);--line:var(--filet);--accent:var(--laiton-txt);--accent-txt:var(--laiton-txt);--deco:var(--laiton)}
+.s-sable{--bg:var(--sable)}
+.s-marine{--bg:var(--marine);--fg:var(--ivoire);--fg-soft:#C3C8D2;--fg-faint:#A7B0C0;--line:rgba(243,238,229,.16);--accent:var(--laiton-clair);--accent-txt:var(--laiton-clair);--deco:var(--laiton-clair);color-scheme:dark}
+.s-ivoire{--bg:var(--ivoire)}
+.s-feutre{--bg:var(--feutre);--fg:var(--ivoire);--fg-soft:#CFD6CA;--fg-faint:#B5C0B1;--line:rgba(243,238,229,.18);--accent:var(--laiton-clair);--accent-txt:var(--laiton-clair);--deco:var(--laiton-clair);color-scheme:dark}
+.s-sable,.s-marine,.s-ivoire,.s-feutre{background:var(--bg);color:var(--fg)}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--sable);color:var(--encre);font:400 var(--fs-body)/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--sable)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+figure{margin:0}
+[hidden]{display:none !important}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+[tabindex="-1"]:focus{outline:none}
+[id]{scroll-margin-top:96px}
+
+.wrap{
+  width:100%;max-width:1320px;margin-inline:auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
+}
+@media (min-width:760px){
+  .wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}
+}
+.section{padding-block:var(--section)}
+.lift-above{padding-bottom:calc(var(--section) + var(--lift))}
+
+.kicker{font:500 var(--fs-kicker)/1.2 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:36px;height:1px;background:currentColor;flex:none}
+.h2{font-family:var(--serif);font-size:var(--fs-h2);line-height:1.02;letter-spacing:-.01em}
+.h2 em,.manifesto em,.page-title em,.statement h2 em{font-style:italic;color:var(--accent-txt)}
+.lead{font-size:var(--fs-lead);line-height:1.6;color:var(--fg-soft);max-width:36em}
+.source{font:400 .74rem/1.55 var(--mono);color:var(--fg-faint)}
+.source a{text-underline-offset:3px}
+.stack{display:grid;gap:24px;align-content:start}
+
+/* Monogramme */
+.mono-mark{font-family:var(--serif);display:inline-flex;align-items:baseline;line-height:1;letter-spacing:-.02em}
+.mono-mark i{font-style:italic;margin-inline:-.04em -.02em}
+
+/* Boutons et liens */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:52px;padding:0 28px;border:1px solid transparent;border-radius:0;
+  font:600 .74rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;cursor:pointer;
+  transition:background-color .25s,color .25s,border-color .25s;
+}
+.btn-primary{background:var(--marine);color:var(--papier)}
+.btn-primary:hover{background:#1F2F57}
+.btn-light{background:var(--papier);color:var(--encre)}
+.btn-light:hover{background:#FFFFFF}
+.btn-outline{border-color:color-mix(in srgb,currentColor 45%,transparent);color:inherit;background:transparent}
+.btn-outline:hover{border-color:currentColor}
+.btn-link{display:inline-flex;align-items:center;gap:10px;justify-self:start;padding:10px 0;border-bottom:1px solid var(--accent);font:600 .72rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--fg)}
+.arrow{display:inline-block;transition:transform .25s var(--ease)}
+.btn:hover .arrow,.btn-link:hover .arrow,.order-link:hover .arrow,.next-page:hover .arrow{transform:translateX(5px)}
+
+/* En-tête : transparent sur l'image d'accueil, beige ailleurs */
+.site-header{
+  position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;color:var(--ivoire);--hdr-accent:var(--laiton-clair);
+  border-bottom:1px solid transparent;transition:background-color .35s,border-color .35s,color .35s;
+}
+.site-header.is-solid{background:var(--voile);border-bottom-color:var(--filet);color:var(--encre);--hdr-accent:var(--laiton-txt);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:80px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand .mono-mark{font-size:2.1rem}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,1.9vw,30px)}
+.nav-links a:not(.btn){position:relative;padding:8px 0;font:500 .68rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:inherit;opacity:.8;white-space:nowrap;transition:opacity .2s}
+.nav-links a:not(.btn):hover,.nav-links a[aria-current="page"]{opacity:1}
+.nav-links a[aria-current="page"]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--hdr-accent)}
+.header-cta{min-height:42px;padding:0 20px;white-space:nowrap}
+.menu-btn{display:none;min-height:42px;padding:0 18px;background:none;border:1px solid color-mix(in srgb,currentColor 45%,transparent);color:inherit;font:600 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.mobile-nav{background:var(--sable);color:var(--encre);border-top:1px solid var(--filet);padding-block:8px 24px;max-height:calc(100svh - 80px);overflow-y:auto}
+.mobile-nav a{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;text-decoration:none;font:400 1.6rem/1.2 var(--serif);border-bottom:1px solid var(--filet)}
+.mobile-nav a[aria-current="page"]{color:var(--laiton-txt);font-style:italic}
+.mobile-nav a:last-child{border-bottom:0}
+@media (max-width:1200px){
+  .nav-links{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+}
+
+/* Pages */
+.view.is-entering{animation:viewIn .55s var(--ease) both}
+@keyframes viewIn{from{opacity:.55;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-head{padding-block:calc(clamp(150px,16vw,230px) + env(safe-area-inset-top,0px)) clamp(64px,8vw,112px)}
+.page-title{font:400 clamp(3rem,7.4vw,6.6rem)/.96 var(--serif);letter-spacing:-.015em;max-width:14em;margin-top:28px}
+.page-head .lead{margin-top:30px}
+.next-page{display:grid;gap:18px;padding-block:clamp(72px,9vw,128px);border-top:1px solid var(--line);text-decoration:none}
+.next-title{font:400 clamp(2.6rem,6vw,5.4rem)/1 var(--serif);display:flex;align-items:baseline;gap:24px}
+.next-title .arrow{font-family:var(--sans);font-size:.5em;color:var(--accent-txt)}
+
+/* Accueil plein écran */
+.hero{position:relative;height:100svh;min-height:620px;background:var(--nuit);color:var(--ivoire);overflow:hidden}
+.hero-media{position:absolute;inset:0}
+.hero-media img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;animation:heroIn 2.4s var(--ease) both}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,36,.58) 0%,rgba(11,19,36,0) 20%,rgba(11,19,36,0) 56%,rgba(11,19,36,.84) 100%)}
+@keyframes heroIn{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero-foot{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding-bottom:clamp(36px,6vh,64px)}
+.hero-text{display:grid;gap:14px;max-width:34rem;min-width:0}
+.hero-tag{font:400 clamp(2.4rem,4.6vw,4.1rem)/1 var(--serif);letter-spacing:-.01em}
+.hero-tag em{font-style:italic;color:var(--laiton-clair)}
+.hero-sub{color:#E9E6E0;font-size:1rem;max-width:30em}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.hero-actions .btn-link{--accent:var(--laiton-clair);--fg:var(--ivoire)}
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  .hero{height:auto;min-height:0;background:var(--sable);color:var(--encre)}
+  .hero-media{position:relative;width:100%;height:min(125vw,100svh)}
+  .hero-media::after{background:linear-gradient(180deg,rgba(11,19,36,.58) 0%,rgba(11,19,36,0) 22%,rgba(11,19,36,0) 82%,rgba(11,19,36,.4) 100%)}
+  .hero-foot{position:static;flex-direction:column;align-items:flex-start;padding-block:36px 56px}
+  .hero-tag em{color:var(--laiton-txt)}
+  .hero-sub{color:var(--encre-douce)}
+  .hero .btn-light{background:var(--marine);color:var(--papier)}
+  .hero-actions .btn-link{--accent:var(--laiton-txt);--fg:var(--encre)}
+}
+
+/* Accueil : intro */
+.intro-grid{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(40px,6vw,96px);align-items:end}
+.intro-grid > *{min-width:0}
+.manifesto{font-family:var(--serif);font-size:clamp(2rem,4.3vw,3.75rem);line-height:1.1;letter-spacing:-.01em;margin-top:28px}
+.intro-side{display:grid;gap:24px;color:var(--fg-soft)}
+.specs-inline{display:flex;flex-wrap:wrap;gap:36px clamp(48px,7vw,120px);margin-top:clamp(64px,8vw,112px)}
+.spec-inline{display:grid;gap:8px;max-width:16rem}
+.spec-inline b{font:400 clamp(2.6rem,4.4vw,3.8rem)/1 var(--serif);color:var(--accent-txt);font-variant-numeric:lining-nums}
+.spec-inline span{font-size:.92rem;color:var(--fg-soft)}
+@media (max-width:900px){ .intro-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* Accueil : tête de section avec lien */
+.head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.head-row .stack{max-width:46rem}
+
+/* Galerie horizontale (accueil) */
+.rail{margin-top:clamp(48px,6vw,80px)}
+.rail-track{
+  --gap:24px;display:flex;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);padding-inline:var(--edge);scrollbar-width:none;
+}
+.rail-track::-webkit-scrollbar{display:none}
+.card{position:relative;flex:0 0 clamp(280px,30vw,440px);aspect-ratio:3/4;overflow:hidden;scroll-snap-align:start;background:var(--nuit);color:var(--ivoire)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card:hover img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,36,0) 42%,rgba(11,19,36,.86) 100%);pointer-events:none}
+.card-text{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(22px,2.4vw,32px);display:grid;gap:8px}
+.card h3{font:400 clamp(1.8rem,2.4vw,2.3rem)/1.02 var(--serif)}
+.card p{font-size:.92rem;color:#E9E6E0}
+.card .product-meta{color:var(--laiton-clair)}
+.card .order-link{color:var(--ivoire);justify-self:start;margin-top:8px}
+.rail-controls{display:flex;align-items:center;gap:24px;margin-top:32px}
+.rail-progress{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.rail-progress span{position:absolute;inset:0;background:var(--accent);transform-origin:left center;transform:scaleX(.2);transition:transform .25s var(--ease)}
+.rail-btn{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--fg);background:transparent;color:var(--fg);font:400 1.1rem/1 var(--sans);cursor:pointer;opacity:.85;transition:opacity .2s}
+.rail-btn:hover{opacity:1}
+.rail-btn:disabled{opacity:.25;cursor:default}
+.product-meta{font:500 .62rem/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent-txt)}
+.order-link{flex:none;justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid currentColor;font:600 .64rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--fg);white-space:nowrap}
+@media (max-width:640px){ .card{flex-basis:80vw} .rail-track{--gap:14px} }
+
+/* Image qui chevauche la section du dessus, texte à gauche */
+.overlap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px);align-items:start}
+.overlap > *{min-width:0}
+.overlap-text{padding-left:var(--edge);padding-top:8px;display:grid;gap:26px;align-content:start}
+.overlap-media{position:relative;z-index:2;margin-top:calc(-1 * (var(--section) + var(--lift)))}
+.overlap--flat .overlap-media{margin-top:0}
+.overlap-media img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:42% 32%}
+.audience{display:flex;flex-wrap:wrap;gap:10px 22px}
+.audience li{font:500 .64rem/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--fg-soft);display:flex;align-items:center;gap:10px}
+.audience li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--deco)}
+@media (max-width:900px){
+  .lift-above{padding-bottom:var(--section)}
+  .overlap{grid-template-columns:minmax(0,1fr);gap:48px}
+  .overlap-text{padding-right:var(--edge)}
+  .overlap-media{margin-top:0}
+}
+
+/* Accueil : chiffres */
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(40px,6vw,96px);margin-top:clamp(56px,7vw,96px)}
+.numbers > div{display:grid;gap:12px;align-content:start}
+.numbers b{font:400 clamp(3.2rem,6.4vw,5.6rem)/.95 var(--serif);color:var(--accent-txt);font-variant-numeric:lining-nums}
+.numbers b small{font-size:.38em;margin-left:8px;color:var(--fg-soft)}
+.numbers p{color:var(--fg-soft);max-width:20em}
+@media (max-width:760px){ .numbers{grid-template-columns:minmax(0,1fr)} }
+
+/* Étiquette cousue */
+.label-card{position:relative;padding:32px 30px 26px;border-radius:2px;background:var(--papier);color:var(--encre);border:1px solid var(--filet);box-shadow:0 34px 70px -40px rgba(14,26,51,.45)}
+.label-card::before{content:"";position:absolute;inset:9px;border:1px dashed rgba(106,83,40,.42);border-radius:1px;pointer-events:none}
+.label-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--filet)}
+.label-top .mono-mark{font-size:2.1rem}
+.label-top span:last-child{font:500 .62rem/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-align:right;color:var(--laiton-txt)}
+.label-rows{margin:6px 0 0;display:grid}
+.label-rows > div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px dotted var(--filet);font:400 .8rem/1.45 var(--mono)}
+.label-rows > div:last-child{border-bottom:0}
+.label-rows dt{color:var(--encre-douce);letter-spacing:.02em}
+.label-rows dd{margin:0;text-align:right;font-weight:500}
+.blank{display:inline-block;min-width:4.5em;border-bottom:1px solid var(--encre-douce);height:1em;vertical-align:-2px}
+.label-foot{margin-top:14px;font:400 .68rem/1.5 var(--mono);color:var(--encre-douce)}
+
+/* Étiquette posée sur la photo */
+.tag-visual{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;padding-left:var(--edge);margin-top:clamp(56px,7vw,96px)}
+.tag-visual > *{min-width:0}
+.tag-label{position:relative;z-index:2;margin-right:clamp(-160px,-10vw,-60px);transform:rotate(-2deg)}
+.tag-label .label-card{max-width:440px}
+.tag-caption{margin-top:22px;font-size:.92rem;color:var(--fg-soft);max-width:26rem;transform:rotate(2deg)}
+.tag-media img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:35% 50%}
+@media (max-width:900px){
+  .tag-visual{grid-template-columns:minmax(0,1fr);padding-left:0}
+  .tag-media{order:-1}
+  .tag-label{margin:-64px var(--edge) 0;transform:rotate(-1deg)}
+  .tag-caption{transform:none}
+}
+
+/* Bandeau devis (accueil) */
+.cta-band{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+
+/* Le concept */
+.split-bleed{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,104px);align-items:center;padding-right:var(--edge)}
+.split-bleed > *{min-width:0}
+.split-bleed img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.prose{display:grid;gap:20px;max-width:34em}
+.prose p{color:var(--fg-soft)}
+.prose .first{font:400 clamp(1.6rem,2.4vw,2.1rem)/1.25 var(--serif);color:var(--fg)}
+@media (max-width:900px){
+  .split-bleed{grid-template-columns:minmax(0,1fr);padding-right:0;gap:48px}
+  .split-bleed .prose{padding-inline:var(--edge)}
+}
+.steps{--gap:40px;--rise:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--gap);margin-top:clamp(56px,7vw,96px)}
+.steps li{position:relative;padding-top:calc(var(--i) * var(--rise) + 40px);min-width:0;--c:color-mix(in srgb,var(--deco) 60%,transparent)}
+.steps li:last-child{--c:var(--accent-txt)}
+.steps li::before{content:"";position:absolute;left:0;top:calc(var(--i) * var(--rise));right:calc(-1 * var(--gap));height:var(--rise);border-top:1px solid var(--c);border-right:1px solid color-mix(in srgb,var(--deco) 60%,transparent)}
+.steps li:last-child::before{right:0;border-right:0}
+.steps li::after{content:"";position:absolute;left:-4px;top:calc(var(--i) * var(--rise) - 3.5px);width:8px;height:8px;border-radius:50%;background:var(--c)}
+.step-num{display:block;font:400 italic 1.9rem/1 var(--serif);color:var(--accent-txt);margin-bottom:14px}
+.step-place{display:block;font:500 .64rem/1.3 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--fg-faint);margin-bottom:12px}
+.steps h3{font:400 1.75rem/1.1 var(--serif);margin-bottom:12px}
+.steps p{color:var(--fg-soft);font-size:.96rem}
+@media (max-width:900px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:44px}
+  .steps li{padding:0 0 0 34px}
+  .steps li::before{top:6px;bottom:-44px;left:3px;right:auto;height:auto;width:0;border-top:0;border-right:0;border-left:1px solid color-mix(in srgb,var(--deco) 60%,transparent)}
+  .steps li:last-child::before{display:none}
+  .steps li::after{left:0;top:2px}
+}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 36px;border-top:1px solid color-mix(in srgb,var(--deco) 60%,transparent);margin-top:clamp(56px,7vw,96px)}
+.road li{position:relative;padding-top:40px;display:grid;gap:12px;align-content:start;min-width:0}
+.road li::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--accent-txt)}
+.road li:first-child::before{background:var(--accent-txt)}
+.road .when{font:400 italic 1.6rem/1 var(--serif);color:var(--accent-txt)}
+.road h3{font:400 1.75rem/1.1 var(--serif)}
+.road p{color:var(--fg-soft);font-size:.95rem}
+@media (max-width:900px){
+  .road{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid color-mix(in srgb,var(--deco) 60%,transparent);gap:40px;padding-left:30px}
+  .road li{padding-top:0}
+  .road li::before{top:6px;left:-35px}
+}
+
+/* La collection : rangées éditoriales */
+.p-list{display:grid;gap:clamp(104px,13vw,184px);padding-bottom:var(--section)}
+.p-row{display:grid;align-items:center;gap:clamp(40px,6vw,104px);padding-right:var(--edge)}
+.p-row > *{min-width:0}
+.p-row.is-portrait{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
+.p-row.is-land{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.p-row.is-right{padding-right:0;padding-left:var(--edge)}
+.p-row.is-right.is-land{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.p-row.is-right .p-media{order:2}
+.p-media{overflow:hidden;background:var(--lin)}
+.p-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.p-media:hover img{transform:scale(1.03)}
+.is-portrait .p-media{aspect-ratio:4/5}
+.is-land .p-media{aspect-ratio:3/2}
+.p-text{display:grid;gap:20px;align-content:center;max-width:31rem}
+.p-index{font:400 .74rem/1 var(--mono);color:var(--fg-faint)}
+.p-text h2{font:400 clamp(2.6rem,4.6vw,4.2rem)/1 var(--serif);letter-spacing:-.01em}
+.p-text .lead{max-width:28em}
+@media (max-width:900px){
+  .p-row,.p-row.is-portrait,.p-row.is-land,.p-row.is-right.is-land{grid-template-columns:minmax(0,1fr);padding:0;gap:32px}
+  .p-row.is-right .p-media{order:0}
+  .p-text{padding-inline:var(--edge)}
+}
+
+/* Clubs : liste dépliable */
+.offers-acc details{border-top:1px solid var(--line)}
+.offers-acc details:last-child{border-bottom:1px solid var(--line)}
+.offers-acc summary,.faq summary{list-style:none;cursor:pointer;position:relative;padding:22px 48px 22px 0;font:400 1.6rem/1.2 var(--serif)}
+.offers-acc summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+.offers-acc summary::after,.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--accent-txt),var(--accent-txt)) center/14px 1px no-repeat,linear-gradient(var(--accent-txt),var(--accent-txt)) center/1px 14px no-repeat;transition:transform .3s var(--ease)}
+.offers-acc details[open] summary::after,.faq details[open] summary::after{transform:rotate(45deg)}
+.offers-acc details p{padding:0 0 26px;color:var(--fg-soft);max-width:30rem}
+.statement{padding-top:clamp(120px,14vw,200px);text-align:center;display:grid;justify-items:center;gap:28px}
+.statement h2{font:400 clamp(2.6rem,5.6vw,5rem)/1.04 var(--serif);max-width:15em;letter-spacing:-.01em}
+.statement p{max-width:40em;color:var(--fg-soft)}
+
+/* Le marché : chiffres flottants + image fixe */
+.market-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,104px);align-items:start}
+.market-split > *{min-width:0}
+.specs{display:grid;gap:clamp(56px,7vw,96px);padding-left:var(--edge)}
+.spec{display:grid;gap:12px}
+.spec b{font:400 clamp(3.4rem,7vw,6.2rem)/.95 var(--serif);color:var(--accent-txt);font-variant-numeric:lining-nums}
+.spec b small{font-size:.36em;margin-left:8px;color:var(--fg-soft)}
+.spec p{max-width:22em;color:var(--fg-soft)}
+.market-media{position:sticky;top:110px;height:calc(100svh - 150px);min-height:480px}
+.market-media img{width:100%;height:100%;object-fit:cover;object-position:58% 35%}
+.chart{display:grid;gap:22px;max-width:760px}
+.chart-title{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.chart-title h3{font:400 2rem/1.1 var(--serif)}
+.chart-title span{font:500 .64rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--accent-txt)}
+.bars{display:grid;gap:16px}
+.bar-row{display:grid;grid-template-columns:8rem minmax(0,1fr) 5.4rem;gap:16px;align-items:center}
+.bar-year{font:400 .78rem/1.3 var(--mono);color:var(--fg-soft)}
+.bar-track{height:26px;position:relative}
+.bar{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--fg)}
+.bar-forecast{background:repeating-linear-gradient(135deg,var(--accent-txt) 0 5px,transparent 5px 10px);border:1px solid var(--accent-txt)}
+.bar-val{font:500 .88rem/1 var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.compet{margin-top:clamp(96px,11vw,160px);display:grid;gap:18px}
+.compet h3{font:400 clamp(2.2rem,3.6vw,3rem)/1.05 var(--serif)}
+.compet > p{color:var(--fg-soft);max-width:44rem}
+.compet-list{margin-top:24px}
+.compet-list li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(0,6fr) minmax(0,2fr);gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline;color:var(--fg-soft)}
+.compet-list li b{font:400 1.45rem/1.15 var(--serif);color:var(--fg)}
+.compet-list li span:last-child{font:400 .84rem/1.3 var(--mono);text-align:right}
+.compet-list li.us b{font-style:italic;color:var(--accent-txt)}
+.compet-list li.us{color:var(--fg)}
+@media (max-width:900px){
+  .market-split{grid-template-columns:minmax(0,1fr)}
+  .specs{padding-inline:var(--edge)}
+  .market-media{position:static;height:auto;min-height:0;order:-1}
+  .market-media img{aspect-ratio:4/5;height:auto}
+  .compet-list li{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}
+  .compet-list li span:nth-child(2){grid-column:2;grid-row:1;text-align:right;font-size:.85rem}
+  .compet-list li span:nth-child(3){grid-column:1 / -1}
+  .compet-list li span:last-child{grid-column:1 / -1;text-align:left}
+}
+@media (max-width:480px){
+  .bar-row{grid-template-columns:minmax(0,1fr) 4.8rem;gap:6px 12px}
+  .bar-year{grid-column:1 / -1}
+}
+
+/* Engagements : règles en texte libre */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,6vw,80px) clamp(32px,5vw,72px);margin-top:clamp(96px,11vw,160px)}
+.rules li{display:grid;gap:12px;align-content:start}
+.rules span{font:400 .74rem/1 var(--mono);color:var(--accent)}
+.rules h3{font:400 1.75rem/1.1 var(--serif)}
+.rules p{color:var(--fg-soft);font-size:.96rem}
+@media (max-width:1000px){ .rules{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){ .rules{grid-template-columns:minmax(0,1fr)} }
+
+/* Équipe : générique */
+.team-facts{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:32px;font:400 .76rem/1.5 var(--mono);color:var(--fg-faint)}
+.team-facts b{color:var(--fg);font-weight:500}
+.credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(40px,6vw,120px)}
+.credit{display:grid;gap:10px}
+.credit h3{font:400 clamp(2.2rem,4vw,3.4rem)/1 var(--serif);letter-spacing:-.01em}
+.credit:nth-child(even){padding-top:clamp(0px,6vw,88px)}
+.credit p{font:500 .64rem/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--fg-faint)}
+@media (max-width:700px){ .credits{grid-template-columns:minmax(0,1fr)} .credit:nth-child(even){padding-top:0} }
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,7vw,120px)}
+.faq > *{min-width:0}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq details p{padding:0 0 28px;color:var(--fg-soft);max-width:44rem}
+@media (max-width:860px){ .faq{grid-template-columns:minmax(0,1fr)} }
+
+/* Devis : formulaire posé sur le feutre */
+.quote{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,7vw,120px);align-items:start}
+.quote > *{min-width:0}
+.checklist{display:grid;gap:18px}
+.checklist li{font-size:.97rem;display:flex;gap:16px;color:var(--fg)}
+.checklist li span{font:400 italic 1.1rem/1.4 var(--serif);color:var(--accent-txt);flex:none;width:1.8rem}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px}
+.field{display:grid;gap:10px;min-width:0}
+.field-full{grid-column:1 / -1}
+.field > label,.field legend{font:500 .62rem/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--fg-soft);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+fieldset legend{margin-bottom:14px}
+.req{color:var(--laiton-clair)}
+input[type="text"],input[type="email"],select,textarea{
+  width:100%;min-height:48px;padding:10px 0;border:0;border-bottom:1px solid rgba(243,238,229,.34);border-radius:0;
+  background:transparent;color:var(--ivoire);font:400 1.25rem/1.4 var(--serif);
+}
+select{cursor:pointer}
+select option{background:var(--feutre);color:var(--ivoire)}
+textarea{min-height:100px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(243,238,229,.42)}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:var(--laiton-clair)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1px solid rgba(243,238,229,.34);font:500 .66rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s;user-select:none}
+.chip span:hover{border-color:var(--ivoire)}
+.chip input:checked + span{background:var(--ivoire);border-color:var(--ivoire);color:var(--feutre)}
+.chip input:focus-visible + span{outline:1px solid var(--laiton-clair);outline-offset:3px}
+.field > label.check{display:flex;gap:14px;align-items:flex-start;font:400 .95rem/1.5 var(--sans);letter-spacing:0;text-transform:none;cursor:pointer;color:var(--fg-soft)}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--ivoire);flex:none}
+.form-actions{margin-top:20px}
+@media (max-width:900px){ .quote{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:560px){ .form-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* Page « Actuellement indisponible » */
+.unavailable-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,120px);align-items:center}
+.unavailable-grid > *{min-width:0}
+.unavailable-copy{display:grid;gap:26px}
+.unavailable-copy .body{color:var(--fg-soft);max-width:36em}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.status-rows dd{display:inline-flex;align-items:center;gap:10px}
+.status-dot{width:7px;height:7px;border-radius:50%;border:1px solid var(--laiton-txt);flex:none}
+@media (max-width:860px){ .unavailable-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* Pied de page */
+.site-footer{padding-block:clamp(80px,9vw,120px) 36px;border-top:1px solid var(--line)}
+.footer-top{display:grid;grid-template-columns:minmax(0,5fr) repeat(2,minmax(0,3fr));gap:clamp(40px,6vw,80px)}
+.footer-top > *{min-width:0}
+.footer-brand .mono-mark{font-size:clamp(4rem,8vw,6.5rem)}
+.footer-brand p{margin-top:18px;font:400 italic 1.9rem/1.1 var(--serif)}
+.footer-brand p em{color:var(--accent-txt)}
+.footer-brand small{display:block;margin-top:12px;font:400 .74rem/1.55 var(--mono);color:var(--fg-soft)}
+.footer-col h3{font:500 .62rem/1.3 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--accent-txt);margin-bottom:18px}
+.footer-col li{padding:6px 0;font-size:.92rem}
+.footer-col a{text-decoration:none;color:var(--fg-soft);transition:color .2s}
+.footer-col a:hover{color:var(--fg)}
+.footer-bottom{margin-top:clamp(56px,7vw,88px);padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;font:400 .72rem/1.5 var(--mono);color:var(--fg-soft)}
+@media (max-width:860px){ .footer-top{grid-template-columns:minmax(0,1fr)} }
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#accueil" aria-label="White &amp; Green, accueil">
+      <span class="mono-mark" aria-hidden="true">W<i>&amp;</i>G</span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#concept">Le concept</a>
+      <a href="#collection">Collection</a>
+      <a href="#clubs">Clubs &amp; entreprises</a>
+      <a href="#marche">Le marché</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#equipe">L'équipe</a>
+      <a href="#indisponible" data-what="La boutique en ligne pour les particuliers n'est pas encore ouverte.">Boutique</a>
+      <a class="btn btn-outline header-cta" href="#devis">Demander un devis</a>
+    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+  </div>
+  <nav class="wrap mobile-nav" id="mobile-nav" aria-label="Navigation mobile" hidden>
+    <a href="#accueil">Accueil</a>
+    <a href="#concept">Le concept</a>
+    <a href="#collection">Collection</a>
+    <a href="#clubs">Clubs &amp; entreprises</a>
+    <a href="#marche">Le marché</a>
+    <a href="#engagements">Engagements</a>
+    <a href="#equipe">L'équipe</a>
+    <a href="#indisponible" data-what="La boutique en ligne pour les particuliers n'est pas encore ouverte.">Boutique</a>
+    <a href="#devis">Demander un devis</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ ACCUEIL ============ -->
+<div class="view" id="accueil" data-view>
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="images/hero-neige-green.jpg" width="2000" height="1116" fetchpriority="high" alt="Le monogramme W&amp;G et le nom White &amp; Green au-dessus d'un parcours de golf, au pied de montagnes enneigées au lever du soleil">
+    </div>
+    <div class="wrap hero-foot">
+      <div class="hero-text">
+        <h1 class="hero-tag" tabindex="-1">De la neige au <em>green.</em></h1>
+        <p class="hero-sub">Les tenues réformées des moniteurs ESF deviennent l'équipement de golf de votre club, en séries limitées.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#devis">Demander un devis <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn-link" href="#concept">Découvrir le concept</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s-sable">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="kicker">Le concept</p>
+        <h2 class="manifesto">Les moniteurs ESF changent de tenue tous les deux ans. Nous leur offrons <em>une seconde saison</em>, sur les greens.</h2>
+      </div>
+      <div class="intro-side">
+        <p>Nous récupérons ces tenues techniques et les transformons, avec un atelier partenaire, en vêtements et accessoires de golf pour les clubs.</p>
+        <a class="btn-link" href="#concept">Le concept <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <div class="wrap specs-inline">
+      <div class="spec-inline"><b>2 ans</b><span>avant qu'un moniteur ne renouvelle sa tenue</span></div>
+      <div class="spec-inline"><b>4 étapes</b><span>de la station de ski jusqu'à votre club</span></div>
+      <div class="spec-inline"><b>PACA</b><span>notre région pilote pour le lancement</span></div>
+    </div>
+  </section>
+
+  <section class="section s-ivoire lift-above" aria-labelledby="home-collection-title">
+    <div class="wrap head-row">
+      <div class="stack">
+        <p class="kicker">La collection Club</p>
+        <h2 class="h2" id="home-collection-title">Une gamme de parcours, <em>née sur les pistes.</em></h2>
+      </div>
+      <a class="btn-link" href="#collection">Toute la collection <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="rail">
+      <div class="rail-track" id="rail" tabindex="0" aria-label="Galerie de la collection, défilement horizontal">
+        <article class="card">
+          <img src="images/polo-club.jpg" width="734" height="1600" alt="Homme portant un polo bleu marine brodé du monogramme W&amp;G" loading="lazy" style="object-position:50% 40%">
+          <div class="card-text"><p class="product-meta">Équipes &amp; staff</p><h3>Le Polo Club</h3><a class="order-link" href="#indisponible" data-what="La commande du Polo Club n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="card">
+          <img src="images/pull-quart-zip.jpg" width="1166" height="1400" alt="Golfeur en pull quart-zip bleu marine brodé W&amp;G" loading="lazy" style="object-position:58% 40%">
+          <div class="card-text"><p class="product-meta">Mi-saison</p><h3>Le Pull quart-zip</h3><a class="order-link" href="#indisponible" data-what="La commande du Pull quart-zip n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="card">
+          <img src="images/casquette-serviette.jpg" width="1672" height="941" alt="Casquette marine brodée W&amp;G, balle et serviette au coucher du soleil" loading="lazy" style="object-position:30% 50%">
+          <div class="card-text"><p class="product-meta">Dotations</p><h3>Casquette &amp; serviette</h3><a class="order-link" href="#indisponible" data-what="La commande de la casquette et de la serviette n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="card">
+          <img src="images/accessoires.jpg" width="1600" height="1066" alt="Porte-carte de score, relève-pitch, balle et casquette W&amp;G sur l'herbe" loading="lazy" style="object-position:38% 50%">
+          <div class="card-text"><p class="product-meta">Cadeaux</p><h3>Accessoires de parcours</h3><a class="order-link" href="#indisponible" data-what="La commande des accessoires de parcours n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="card">
+          <img src="images/sac-couvre-club.jpg" width="1600" height="1066" alt="Sac de golf marine W&amp;G avec couvre-club et serviette brodés" loading="lazy" style="object-position:28% 50%">
+          <div class="card-text"><p class="product-meta">Prototype en cours</p><h3>Sac, couvre-clubs &amp; housse</h3><a class="order-link" href="#indisponible" data-what="La commande du sac, des couvre-clubs et de la housse n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="card">
+          <img src="images/coffret.jpg" width="1400" height="1089" alt="Coffret marine W&amp;G ouvert avec stylo, carnet, relève-pitch et serviette" loading="lazy" style="object-position:50% 55%">
+          <div class="card-text"><p class="product-meta">Entreprises · Tournois</p><h3>Le Coffret Club</h3><a class="order-link" href="#indisponible" data-what="La commande du Coffret Club n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+      <div class="wrap rail-controls">
+        <div class="rail-progress" aria-hidden="true"><span id="rail-bar"></span></div>
+        <button class="rail-btn" type="button" id="rail-prev" aria-label="Produit précédent">←</button>
+        <button class="rail-btn" type="button" id="rail-next" aria-label="Produit suivant">→</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s-sable" aria-labelledby="home-clubs-title">
+    <div class="overlap">
+      <div class="overlap-text">
+        <p class="kicker">Clubs &amp; entreprises</p>
+        <h2 class="h2" id="home-clubs-title">Équipez vos équipes, <em>dotez vos tournois.</em></h2>
+        <p class="lead">Tenues d'équipe, dotations, cadeaux d'entreprise et séries pour la boutique du club, sur devis.</p>
+        <ul class="audience" aria-label="Nos clients"><li>Clubs de golf</li><li>Associations sportives</li><li>Entreprises</li><li>Tournois</li></ul>
+        <a class="btn-link" href="#clubs">Clubs &amp; entreprises <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <figure class="overlap-media">
+        <img src="images/golfeur-parcours.jpg" width="1672" height="941" alt="Golfeur en polo marine W&amp;G portant son sac, drapeau W&amp;G au bord du green" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="section s-marine" aria-labelledby="home-market-title">
+    <div class="wrap head-row">
+      <div class="stack">
+        <p class="kicker">Le marché</p>
+        <h2 class="h2" id="home-market-title">Un sport qui grandit, <em>des clubs à équiper.</em></h2>
+      </div>
+      <a class="btn-link" href="#marche">Le marché <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="wrap numbers">
+      <div><b>446 547</b><p>licenciés de golf en France en 2025, un record.</p><span class="source">FFGolf</span></div>
+      <div><b>733</b><p>structures golfiques, autant de clubs à équiper.</p><span class="source">FFGolf, 2025</span></div>
+      <div><b>109,1<small>M$</small></b><p>marché français du vêtement de golf prévu en 2030.</p><span class="source">Grand View Research</span></div>
+    </div>
+  </section>
+
+  <section class="section s-ivoire" aria-labelledby="home-commit-title">
+    <div class="wrap head-row">
+      <div class="stack">
+        <p class="kicker">Nos engagements</p>
+        <h2 class="h2" id="home-commit-title">Des preuves, <em>pas des slogans.</em></h2>
+        <p class="lead">Chaque lot aura son étiquette : origine, quantité de matière réemployée, contrôle PFAS.</p>
+      </div>
+      <a class="btn-link" href="#engagements">Nos engagements <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="tag-visual">
+      <div class="tag-label">
+        <div class="label-card" aria-label="Modèle d'étiquette de lot">
+          <div class="label-top"><span class="mono-mark" aria-hidden="true">W<i>&amp;</i>G</span><span>Étiquette<br>de lot</span></div>
+          <dl class="label-rows">
+            <div><dt>Lot n°</dt><dd><span class="blank"></span></dd></div>
+            <div><dt>Origine</dt><dd>École de ski ESF</dd></div>
+            <div><dt>Matière réemployée</dt><dd><span class="blank"></span> kg</dd></div>
+            <div><dt>Contrôle PFAS</dt><dd>Fiche + analyse si doute</dd></div>
+          </dl>
+        </div>
+      </div>
+      <figure class="tag-media"><img src="images/sac-couvre-club.jpg" width="1600" height="1066" alt="Sac de golf marine W&amp;G avec couvre-club et serviette brodés, drapeau sur le green" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="section s-feutre" aria-labelledby="home-devis-title">
+    <div class="wrap cta-band">
+      <div class="stack">
+        <p class="kicker">Demande de devis</p>
+        <h2 class="h2" id="home-devis-title">Parlons de <em>votre club.</em></h2>
+      </div>
+      <a class="btn btn-light" href="#devis">Demander un devis <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ LE CONCEPT ============ -->
+<div class="view" id="concept" data-view hidden>
+  <header class="page-head s-sable">
+    <div class="wrap">
+      <p class="kicker">Le concept</p>
+      <h1 class="page-title" tabindex="-1">La matière des pistes, <em>l'équipement du parcours.</em></h1>
+      <p class="lead">White &amp; Green relie deux mondes : les écoles de ski, qui renouvellent régulièrement les tenues de leurs moniteurs, et les clubs de golf, qui équipent leurs équipes et leurs tournois.</p>
+    </div>
+  </header>
+
+  <section class="s-sable" style="padding-bottom:var(--section)">
+    <div class="split-bleed">
+      <figure><img src="images/accessoires.jpg" width="1600" height="1066" alt="Porte-carte de score, relève-pitch, balle, casquette et serviette W&amp;G sur l'herbe devant un club-house" loading="lazy"></figure>
+      <div class="prose">
+        <p class="kicker">Le constat</p>
+        <p class="first">Les moniteurs ESF changent de veste et de pantalon environ tous les deux ans.</p>
+        <p>Ces vêtements sont faits pour durer : tissus déperlants, coutures renforcées, coupes techniques. Leur première vie s'arrête bien avant leur usure.</p>
+        <p>Sur les parcours, le golf n'a jamais compté autant de licenciés en France. Les clubs équipent leurs équipes, dotent leurs tournois et cherchent à montrer concrètement leur engagement à leurs membres.</p>
+        <p class="source">Sources : <a href="https://www.ledauphine.com/montagne/2022/11/29/val-d-isere-a-l-esf-on-est-dans-les-starting-blocks" target="_blank" rel="noopener">Le Dauphiné, 2022</a> · <a href="https://www.ffgolf.org/la-federation/chiffres/chiffres-cles" target="_blank" rel="noopener">FFGolf, 2025</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s-marine" id="circuit" aria-labelledby="circuit-title">
+    <div class="wrap">
+      <div class="stack" style="max-width:52rem">
+        <p class="kicker">Le circuit</p>
+        <h2 class="h2" id="circuit-title">De la station au club, <em>en quatre étapes.</em></h2>
+        <p class="lead">Chaque étape est documentée, pour que l'origine de chaque pièce reste vérifiable du premier lot jusqu'au club.</p>
+      </div>
+      <ol class="steps">
+        <li style="--i:0"><span class="step-num">I.</span><span class="step-place">En station</span><h3>Collecte</h3><p>Nous récupérons les tenues réformées auprès des écoles ESF. Chaque lot est documenté : attestation de cession pour un don, facture pour un achat, avec l'origine et la quantité.</p></li>
+        <li style="--i:1"><span class="step-num">II.</span><span class="step-place">Au tri</span><h3>Tri et contrôle</h3><p>Les pièces sont triées selon leur état. Nous demandons les fiches de composition, faisons analyser les lots douteux, notamment pour les PFAS, et retirons les logos d'origine.</p></li>
+        <li style="--i:2"><span class="step-num">III.</span><span class="step-place">À l'atelier</span><h3>Transformation</h3><p>Un atelier spécialisé dans l'upcycling, de préférence en région PACA, découpe et assemble la matière. Un contrat fixe la qualité, les délais et la propriété des patrons.</p></li>
+        <li style="--i:3"><span class="step-num">IV.</span><span class="step-place">Au club</span><h3>Personnalisation</h3><p>Couleurs et logo du club, brodés avec son accord écrit, étiquette de composition sur chaque pièce, puis livraison au club.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section s-sable" id="feuille-de-route" aria-labelledby="road-title">
+    <div class="wrap">
+      <div class="stack" style="max-width:52rem">
+        <p class="kicker">Feuille de route</p>
+        <h2 class="h2" id="road-title">Du prototype <em>à la boutique.</em></h2>
+        <p class="lead">Nous lançons l'activité auprès des clubs et des entreprises, puis nous ouvrons la vente aux particuliers, le canal le plus encadré, une fois la conformité vérifiée.</p>
+      </div>
+      <ol class="road">
+        <li><span class="when">I.</span><h3>Prototypes</h3><p>Deux à trois pièces, dont un set de couvre-clubs et une housse, photographiées et filmées avant et après transformation.</p></li>
+        <li><span class="when">II.</span><h3>Pilote en PACA</h3><p>Une dotation ou un tournoi avec un golf et une association sportive d'entreprise de la région, en échange de visibilité.</p></li>
+        <li><span class="when">III.</span><h3>Lancement B2B</h3><p>Démarchage direct des clubs et des AS, LinkedIn pour les entreprises, Instagram et TikTok pour montrer la transformation.</p></li>
+        <li><span class="when">IV.</span><h3>Boutique en ligne</h3><p>Ouverture aux particuliers une fois les points PFAS et REP textile vérifiés.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="s-sable"><a class="wrap next-page" href="#collection"><span class="kicker">Page suivante</span><span class="next-title">La collection <span class="arrow" aria-hidden="true">→</span></span></a></div>
+</div>
+
+<!-- ============ COLLECTION ============ -->
+<div class="view" id="collection" data-view hidden>
+  <header class="page-head s-ivoire">
+    <div class="wrap">
+      <p class="kicker">La collection Club</p>
+      <h1 class="page-title" tabindex="-1">Une gamme de parcours, <em>née sur les pistes.</em></h1>
+      <p class="lead">Vêtements, accessoires et coffrets personnalisables aux couleurs de votre club, produits en séries limitées selon les lots de tenues disponibles.</p>
+      <p class="source" style="margin-top:24px;max-width:40rem">Visuels de présentation. Les premiers prototypes sont en préparation avec notre atelier partenaire ; chaque fiche produit indiquera la part de matière réemployée.</p>
+    </div>
+  </header>
+
+  <section class="s-ivoire">
+    <div class="p-list">
+      <article class="p-row is-portrait">
+        <figure class="p-media"><img src="images/polo-club.jpg" width="734" height="1600" alt="Homme portant un polo bleu marine brodé du monogramme W&amp;G blanc sur la poitrine" loading="lazy" style="object-position:50% 38%"></figure>
+        <div class="p-text">
+          <span class="p-index">01 / 06</span>
+          <p class="product-meta">Personnalisable · Équipes &amp; staff</p>
+          <h2>Le Polo Club</h2>
+          <p class="lead">La pièce la plus portée sur un parcours. Monogramme ou logo du club brodé sur la poitrine.</p>
+          <a class="order-link" href="#indisponible" data-what="La commande du Polo Club n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="p-row is-portrait is-right">
+        <figure class="p-media"><img src="images/pull-quart-zip.jpg" width="1166" height="1400" alt="Golfeur en pull quart-zip bleu marine brodé W&amp;G, gant blanc, sur un fairway" loading="lazy" style="object-position:58% 40%"></figure>
+        <div class="p-text">
+          <span class="p-index">02 / 06</span>
+          <p class="product-meta">Personnalisable · Mi-saison</p>
+          <h2>Le Pull quart-zip</h2>
+          <p class="lead">La couche de mi-saison pour les départs matinaux : col montant, zip court, broderie poitrine.</p>
+          <a class="order-link" href="#indisponible" data-what="La commande du Pull quart-zip n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="p-row is-land">
+        <figure class="p-media"><img src="images/casquette-serviette.jpg" width="1672" height="941" alt="Casquette marine brodée W&amp;G, balle de golf et serviette posées sur une pierre au coucher du soleil" loading="lazy"></figure>
+        <div class="p-text">
+          <span class="p-index">03 / 06</span>
+          <p class="product-meta">Dotations</p>
+          <h2>Casquette &amp; serviette</h2>
+          <p class="lead">Le duo des dotations de tournoi : casquette brodée et serviette de sac à bord contrasté.</p>
+          <a class="order-link" href="#indisponible" data-what="La commande de la casquette et de la serviette n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="p-row is-land is-right">
+        <figure class="p-media"><img src="images/accessoires.jpg" width="1600" height="1066" alt="Porte-carte de score, relève-pitch, balle, casquette et serviette W&amp;G posés sur l'herbe devant un club-house" loading="lazy"></figure>
+        <div class="p-text">
+          <span class="p-index">04 / 06</span>
+          <p class="product-meta">Cadeaux</p>
+          <h2>Accessoires de parcours</h2>
+          <p class="lead">Porte-carte de score, relève-pitch, balles marquées : les objets qui accompagnent chaque partie.</p>
+          <a class="order-link" href="#indisponible" data-what="La commande des accessoires de parcours n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="p-row is-land">
+        <figure class="p-media"><img src="images/sac-couvre-club.jpg" width="1600" height="1066" alt="Sac de golf marine W&amp;G avec couvre-club et serviette brodés, drapeau W&amp;G sur le green en arrière-plan" loading="lazy"></figure>
+        <div class="p-text">
+          <span class="p-index">05 / 06</span>
+          <p class="product-meta">Prototype en cours · Matière ESF réemployée</p>
+          <h2>Sac, couvre-clubs &amp; housse</h2>
+          <p class="lead">Couvre-clubs et housses taillés dans la toile des vestes de ski : ce sont nos premiers prototypes.</p>
+          <a class="order-link" href="#indisponible" data-what="La commande du sac, des couvre-clubs et de la housse n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+      <article class="p-row is-land is-right">
+        <figure class="p-media"><img src="images/coffret.jpg" width="1400" height="1089" alt="Coffret marine W&amp;G ouvert contenant stylo, carnet, relève-pitch, marque-balles, serviette et mètre" loading="lazy" style="object-position:50% 60%"></figure>
+        <div class="p-text">
+          <span class="p-index">06 / 06</span>
+          <p class="product-meta">Entreprises · Tournois</p>
+          <h2>Le Coffret Club</h2>
+          <p class="lead">Stylo, carnet, relève-pitch, marque-balles, serviette et mètre. Pour les cadeaux d'entreprise et les remises de prix.</p>
+          <a class="order-link" href="#indisponible" data-what="La commande du Coffret Club n'est pas encore ouverte.">Commander <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="s-ivoire"><a class="wrap next-page" href="#clubs"><span class="kicker">Page suivante</span><span class="next-title">Clubs &amp; entreprises <span class="arrow" aria-hidden="true">→</span></span></a></div>
+</div>
+
+<!-- ============ CLUBS & ENTREPRISES ============ -->
+<div class="view" id="clubs" data-view hidden>
+  <header class="page-head s-sable">
+    <div class="wrap">
+      <p class="kicker">Clubs &amp; entreprises</p>
+      <h1 class="page-title" tabindex="-1">Équipez vos équipes, <em>dotez vos tournois.</em></h1>
+      <p class="lead">Nous vendons d'abord aux structures. Chaque commande est établie sur devis, selon les quantités, la personnalisation et les lots de tenues disponibles.</p>
+    </div>
+  </header>
+
+  <section class="s-sable" style="padding-bottom:var(--section)">
+    <div class="overlap overlap--flat">
+      <div class="overlap-text">
+        <ul class="audience" aria-label="Nos clients"><li>Clubs de golf</li><li>Associations sportives</li><li>Entreprises</li><li>Organisateurs de tournois</li></ul>
+        <div class="offers-acc">
+          <details name="offres" open><summary>Tenues d'équipe</summary><p>Polos, pulls et casquettes pour les équipes, le staff et l'association sportive du club, brodés à vos couleurs.</p></details>
+          <details name="offres"><summary>Dotations de tournoi</summary><p>Lots brodés, serviettes, coffrets : des récompenses dont les joueurs connaissent l'histoire.</p></details>
+          <details name="offres"><summary>Cadeaux d'entreprise</summary><p>Coffrets à votre logo, en quantité limitée, pour vos clients, vos équipes ou votre AS d'entreprise.</p></details>
+          <details name="offres"><summary>Boutique du club</summary><p>Des séries limitées à proposer aux membres dans le pro-shop, différentes de ce qu'on trouve ailleurs.</p></details>
+        </div>
+      </div>
+      <figure class="overlap-media">
+        <img src="images/golfeur-parcours.jpg" width="1672" height="941" alt="Golfeur en polo marine W&amp;G portant son sac sur l'épaule, drapeau W&amp;G au bord du green" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="wrap statement">
+      <h2>Des pièces que <em>personne d'autre</em> ne porte.</h2>
+      <p>Chaque série est limitée. Le nombre de tenues réemployées figure sur l'étiquette, les photos avant et après racontent l'histoire à vos membres, et un seul interlocuteur vous suit de la collecte à la broderie de votre logo.</p>
+      <a class="btn btn-primary" href="#devis">Demander un devis <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <div class="s-sable"><a class="wrap next-page" href="#marche"><span class="kicker">Page suivante</span><span class="next-title">Le marché <span class="arrow" aria-hidden="true">→</span></span></a></div>
+</div>
+
+<!-- ============ LE MARCHÉ ============ -->
+<div class="view" id="marche" data-view hidden>
+  <header class="page-head s-marine">
+    <div class="wrap">
+      <p class="kicker">Le marché</p>
+      <h1 class="page-title" tabindex="-1">Un sport qui grandit, <em>des clubs à équiper.</em></h1>
+      <p class="lead">Le golf français compte un nombre record de licenciés, et les hauts (polos, pulls) forment le premier poste du vêtement de golf. Une demande existe aussi pour la seconde vie des textiles.</p>
+    </div>
+  </header>
+
+  <section class="s-marine" style="padding-bottom:var(--section)">
+    <div class="market-split">
+      <div class="specs">
+        <div class="spec"><b>446 547</b><p>licenciés en 2025, un record : +9,6 % en dix ans.</p><span class="source">FFGolf</span></div>
+        <div class="spec"><b>733</b><p>structures golfiques en France : autant de clubs à équiper.</p><span class="source">FFGolf, 2025</span></div>
+        <div class="spec"><b>40,65<small>%</small></b><p>du marché français du vêtement de golf revient aux hauts.</p><span class="source">Grand View Research, 2024</span></div>
+        <div class="spec"><b>66<small>%</small></b><p>des Français achètent ou vendent de la seconde main, un marché de 14 Md€.</p><span class="source">CB News</span></div>
+        <div class="spec"><b>54<small>ans</small></b><p>âge moyen des licenciés : une clientèle installée, attentive à la qualité.</p><span class="source">FFGolf, 2023</span></div>
+        <div class="spec"><b>2026</b><p>les grandes entreprises de l'UE ne peuvent plus détruire leurs vêtements invendus.</p><span class="source">Commission européenne</span></div>
+      </div>
+      <figure class="market-media">
+        <img src="images/pull-quart-zip.jpg" width="1166" height="1400" alt="Golfeur en pull quart-zip bleu marine brodé W&amp;G sur un fairway" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="wrap" style="margin-top:clamp(96px,11vw,160px)">
+      <div class="chart" role="img" aria-label="Marché français du vêtement de golf : 77,5 millions de dollars en 2024, 109,1 millions prévus en 2030, soit plus 5,9 % par an.">
+        <div class="chart-title"><h3>Marché français du vêtement de golf</h3><span>+5,9 % par an</span></div>
+        <div class="bars">
+          <div class="bar-row"><span class="bar-year">2024</span><span class="bar-track"><span class="bar" style="--w:71.03%"></span></span><span class="bar-val">77,5 M$</span></div>
+          <div class="bar-row"><span class="bar-year">2030 · prévision</span><span class="bar-track"><span class="bar bar-forecast" style="--w:100%"></span></span><span class="bar-val">109,1 M$</span></div>
+        </div>
+        <p class="source">Source : <a href="https://www.grandviewresearch.com/horizon/outlook/golf-apparel-market/france" target="_blank" rel="noopener">Grand View Research</a>, cabinet d'études privé.</p>
+      </div>
+
+      <div class="compet">
+        <h3>Ce qui existe déjà</h3>
+        <p>L'upcycling d'accessoires de golf existe au Royaume-Uni et aux États-Unis, et l'upcycling textile se développe en France. Parmi les acteurs que nous avons étudiés, aucun ne relie les tenues des écoles de ski aux clubs de golf.</p>
+        <ul class="compet-list">
+          <li><b>Reflo</b><span>Royaume-Uni</span><span>Couvre-clubs en vieux échantillons de vêtements</span><span>85 £ le set de trois</span></li>
+          <li><b>Seamus Golf</b><span>États-Unis</span><span>Couvre-driver en maillots de basket upcyclés, série limitée</span><span>175 $</span></li>
+          <li><b>Forewind Golf</b><span>États-Unis</span><span>Couvre-clubs et sacs en voiles de bateau récupérées</span><span>—</span></li>
+          <li><b>Artefact, Losanje</b><span>France</span><span>Upcycling de textiles techniques et de seconde main, hors golf</span><span>—</span></li>
+          <li class="us"><b>White &amp; Green</b><span>France</span><span>Tenues de ski ESF transformées en équipement de golf, sur mesure pour les clubs</span><span>Sur devis</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="s-marine"><a class="wrap next-page" href="#engagements"><span class="kicker">Page suivante</span><span class="next-title">Nos engagements <span class="arrow" aria-hidden="true">→</span></span></a></div>
+</div>
+
+<!-- ============ ENGAGEMENTS ============ -->
+<div class="view" id="engagements" data-view hidden>
+  <header class="page-head s-ivoire">
+    <div class="wrap">
+      <p class="kicker">Nos engagements</p>
+      <h1 class="page-title" tabindex="-1">Des preuves, <em>pas des slogans.</em></h1>
+      <p class="lead">Depuis septembre 2026, les allégations environnementales vagues sont interdites dans l'Union européenne. Nous en avons fait notre méthode : chaque affirmation est chiffrée, vérifiable et publiée.</p>
+    </div>
+  </header>
+
+  <section class="s-ivoire" style="padding-bottom:var(--section)">
+    <div class="tag-visual" style="margin-top:0">
+      <div class="tag-label">
+        <div class="label-card" aria-label="Modèle d'étiquette de lot">
+          <div class="label-top"><span class="mono-mark" aria-hidden="true">W<i>&amp;</i>G</span><span>Étiquette<br>de lot</span></div>
+          <dl class="label-rows">
+            <div><dt>Lot n°</dt><dd><span class="blank"></span></dd></div>
+            <div><dt>Origine</dt><dd>École de ski ESF</dd></div>
+            <div><dt>Station</dt><dd><span class="blank"></span></dd></div>
+            <div><dt>Tenues réemployées</dt><dd><span class="blank"></span></dd></div>
+            <div><dt>Matière réemployée</dt><dd><span class="blank"></span> kg</dd></div>
+            <div><dt>Pièces produites</dt><dd><span class="blank"></span></dd></div>
+            <div><dt>Composition</dt><dd>Selon fiche fournisseur</dd></div>
+            <div><dt>Contrôle PFAS</dt><dd>Fiche + analyse si doute</dd></div>
+          </dl>
+          <p class="label-foot">Logos d'origine retirés · Broderie du club sous accord écrit</p>
+        </div>
+        <p class="tag-caption">Modèle de l'étiquette qui accompagnera chaque lot. Les chiffres seront publiés dès le premier lot, sans estimation ni arrondi flatteur.</p>
+      </div>
+      <figure class="tag-media"><img src="images/coffret.jpg" width="1400" height="1089" alt="Coffret marine W&amp;G ouvert contenant stylo, carnet, relève-pitch, marque-balles, serviette et mètre" loading="lazy" style="object-position:50% 55%"></figure>
+    </div>
+
+    <div class="wrap">
+      <ul class="rules">
+        <li><span>01</span><h3>PFAS</h3><p>Fiches de composition, analyse des lots douteux, refus des lots dont la conformité n'est pas établie. Les vêtements grand public sont concernés depuis 2026, tous les textiles en 2030.</p></li>
+        <li><span>02</span><h3>Filière REP textile</h3><p>Enregistrement auprès de Refashion et éco-contribution intégrée aux prix de la future boutique en ligne.</p></li>
+        <li><span>03</span><h3>Étiquetage</h3><p>Composition indiquée sur chaque pièce, respect du règlement REACH, mention « fabriqué en France » seulement si les conditions sont réunies.</p></li>
+        <li><span>04</span><h3>Marques et logos</h3><p>Les logos d'origine des tenues sont retirés. Le logo d'un club n'est brodé qu'avec son autorisation écrite.</p></li>
+        <li><span>05</span><h3>Traçabilité</h3><p>Une attestation de cession ou une facture pour chaque lot reçu, avec son origine et sa quantité.</p></li>
+        <li><span>06</span><h3>Responsabilité</h3><p>Contrat de sous-traitance avec l'atelier et assurance responsabilité civile professionnelle.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="s-ivoire"><a class="wrap next-page" href="#equipe"><span class="kicker">Page suivante</span><span class="next-title">L'équipe <span class="arrow" aria-hidden="true">→</span></span></a></div>
+</div>
+
+<!-- ============ ÉQUIPE ============ -->
+<div class="view" id="equipe" data-view hidden>
+  <header class="page-head s-marine">
+    <div class="wrap">
+      <p class="kicker">L'équipe</p>
+      <h1 class="page-title" tabindex="-1">Six associés, <em>des compétences complémentaires.</em></h1>
+      <p class="lead">Nous sommes six étudiants en Techniques de Commercialisation. Nous voulions monter un vrai projet ensemble, apprendre en le faisant et nous y impliquer complètement. Nous apportons la créativité, la négociation, le réseau, l'étude de marché et la gestion de projet ; la confection est confiée à un atelier spécialisé.</p>
+      <p class="team-facts"><span><b>Statut :</b> SAS à six associés</span><span><b>Zone pilote :</b> région PACA</span><span><b>Fabrication :</b> atelier partenaire</span></p>
+    </div>
+  </header>
+
+  <section class="s-marine" style="padding-bottom:var(--section)">
+    <div class="wrap credits">
+      <div class="credit"><h3>Coralie Bacquey</h3><p>Stratégie · Créativité · Négociation</p></div>
+      <div class="credit"><h3>Raphaël Poiget</h3><p>Créativité · Business model · Étude de marché</p></div>
+      <div class="credit"><h3>Coleen Villette</h3><p>Communication · Planification · Leadership</p></div>
+      <div class="credit"><h3>Anaïs Carnelos</h3><p>Stratégie · Planification · Gestion</p></div>
+      <div class="credit"><h3>Yanis Timoner</h3><p>Négociation · Réseautage · Lancement</p></div>
+      <div class="credit"><h3>Thibault Vayr</h3><p>Créativité · Business model · Gestion</p></div>
+    </div>
+  </section>
+
+  <section class="section s-sable" id="faq">
+    <div class="wrap faq">
+      <div class="stack">
+        <p class="kicker">Questions fréquentes</p>
+        <h2 class="h2">Avant de <em>nous écrire.</em></h2>
+      </div>
+      <div>
+        <details open><summary>D'où viennent les tenues ?</summary><p>Des écoles de ski ESF, dont les moniteurs renouvellent leurs tenues environ tous les deux ans. Chaque lot est documenté, qu'il s'agisse d'un don ou d'un achat.</p></details>
+        <details><summary>Pouvez-vous broder le logo de notre club ?</summary><p>Oui, avec l'autorisation écrite du club. Les logos d'origine des tenues de ski sont retirés avant transformation.</p></details>
+        <details><summary>Les vêtements sont-ils conformes à la réglementation sur les PFAS ?</summary><p>Nous demandons les fiches de composition à nos fournisseurs, faisons analyser un échantillon de chaque lot douteux et refusons les lots dont la conformité n'est pas établie.</p></details>
+        <details><summary>Quels sont vos prix ?</summary><p>Nos prix sont établis sur devis. Ils dépendent des quantités, de la personnalisation et du coût de récupération, de tri et de transformation des tenues.</p></details>
+        <details><summary>Vendez-vous aux particuliers ?</summary><p>Pas encore. Nous commençons par les clubs, associations et entreprises. La boutique en ligne ouvrira une fois les points PFAS et REP textile vérifiés.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="s-sable"><a class="wrap next-page" href="#devis"><span class="kicker">Page suivante</span><span class="next-title">Demander un devis <span class="arrow" aria-hidden="true">→</span></span></a></div>
+</div>
+
+<!-- ============ DEVIS ============ -->
+<div class="view" id="devis" data-view hidden>
+  <header class="page-head s-feutre">
+    <div class="wrap">
+      <p class="kicker">Demande de devis</p>
+      <h1 class="page-title" tabindex="-1">Parlons de <em>votre club.</em></h1>
+      <p class="lead">Décrivez votre besoin en quelques lignes : nous établissons chaque devis selon les quantités, la personnalisation et les lots de tenues disponibles.</p>
+    </div>
+  </header>
+
+  <section class="s-feutre" style="padding-bottom:var(--section)">
+    <div class="wrap quote">
+      <div class="stack">
+        <p class="kicker">Pour chiffrer, il nous faut</p>
+        <ul class="checklist">
+          <li><span>I.</span>Le type de structure et sa ville</li>
+          <li><span>II.</span>Les pièces souhaitées et les quantités</li>
+          <li><span>III.</span>L'échéance : saison, tournoi, événement</li>
+          <li><span>IV.</span>Votre logo, si vous voulez le faire broder</li>
+        </ul>
+      </div>
+
+      <form id="quote-form" novalidate>
+        <div class="form-grid">
+          <fieldset class="field field-full">
+            <legend>Vous êtes <span class="req">*</span></legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="type" id="type-club" value="Club de golf" checked><span>Club de golf</span></label>
+              <label class="chip"><input type="radio" name="type" id="type-as" value="Association sportive"><span>Association sportive</span></label>
+              <label class="chip"><input type="radio" name="type" id="type-ent" value="Entreprise"><span>Entreprise</span></label>
+              <label class="chip"><input type="radio" name="type" id="type-tournoi" value="Organisateur de tournoi"><span>Organisateur de tournoi</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="org">Nom de la structure <span class="req">*</span></label><input type="text" id="org" name="org" autocomplete="organization" placeholder="Golf de…"></div>
+          <div class="field"><label for="city">Ville</label><input type="text" id="city" name="city" autocomplete="address-level2" placeholder="Aix-en-Provence"></div>
+          <div class="field"><label for="name">Votre nom <span class="req">*</span></label><input type="text" id="name" name="name" autocomplete="name"></div>
+          <div class="field"><label for="email">E-mail <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email"></div>
+          <fieldset class="field field-full">
+            <legend>Pièces souhaitées</legend>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="items" id="it-polo" value="Polos"><span>Polos</span></label>
+              <label class="chip"><input type="checkbox" name="items" id="it-pull" value="Pulls quart-zip"><span>Pulls quart-zip</span></label>
+              <label class="chip"><input type="checkbox" name="items" id="it-cap" value="Casquettes"><span>Casquettes</span></label>
+              <label class="chip"><input type="checkbox" name="items" id="it-towel" value="Serviettes"><span>Serviettes</span></label>
+              <label class="chip"><input type="checkbox" name="items" id="it-cover" value="Couvre-clubs et housses"><span>Couvre-clubs &amp; housses</span></label>
+              <label class="chip"><input type="checkbox" name="items" id="it-box" value="Coffrets"><span>Coffrets</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="qty">Quantité estimée</label>
+            <select id="qty" name="qty"><option>Moins de 25 pièces</option><option selected>25 à 50 pièces</option><option>50 à 100 pièces</option><option>Plus de 100 pièces</option></select>
+          </div>
+          <div class="field">
+            <label for="when">Échéance</label>
+            <select id="when" name="when"><option>Pour la prochaine saison</option><option>Pour un tournoi précis</option><option>Pour un événement d'entreprise</option><option>Pas d'échéance fixe</option></select>
+          </div>
+          <div class="field field-full"><label class="check" for="logo"><input type="checkbox" id="logo" name="logo"><span>Je souhaite faire broder le logo de ma structure et je dispose de l'autorisation de l'utiliser.</span></label></div>
+          <div class="field field-full"><label for="msg">Votre message</label><textarea id="msg" name="msg" placeholder="Couleurs du club, tailles, date du tournoi…"></textarea></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-light" type="submit">Envoyer ma demande <span class="arrow" aria-hidden="true">→</span></button></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ACTUELLEMENT INDISPONIBLE ============ -->
+<div class="view" id="indisponible" data-view hidden>
+  <section class="page-head s-sable" style="padding-bottom:var(--section)" aria-labelledby="unavailable-title">
+    <div class="wrap unavailable-grid">
+      <div class="unavailable-copy">
+        <p class="kicker">Commandes &amp; devis</p>
+        <h1 class="page-title" id="unavailable-title" tabindex="-1" style="margin-top:0">Actuellement <em>indisponible.</em></h1>
+        <p class="lead" id="unavailable-context">Cette fonctionnalité n'est pas encore ouverte.</p>
+        <p class="body">White &amp; Green est en phase de lancement. La commande en ligne, la boutique et les demandes de devis ouvriront avec le lancement commercial auprès des clubs. En attendant, ce site présente notre projet, notre démarche et notre collection.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" type="button" id="back-btn">Retour à la page précédente</button>
+          <a class="btn-link" href="#collection">Voir la collection</a>
+        </div>
+      </div>
+      <aside class="label-card" aria-label="Statut des services">
+        <div class="label-top"><span class="mono-mark" aria-hidden="true">W<i>&amp;</i>G</span><span>Statut des<br>services</span></div>
+        <dl class="label-rows status-rows">
+          <div><dt>Commande en ligne</dt><dd><span class="status-dot" aria-hidden="true"></span>Indisponible</dd></div>
+          <div><dt>Demande de devis</dt><dd><span class="status-dot" aria-hidden="true"></span>Indisponible</dd></div>
+          <div><dt>Boutique particuliers</dt><dd><span class="status-dot" aria-hidden="true"></span>Indisponible</dd></div>
+          <div><dt>Ouverture</dt><dd>Au lancement commercial</dd></div>
+        </dl>
+        <p class="label-foot">Projet de création d'entreprise · équipe 25</p>
+      </aside>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="site-footer s-marine">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="mono-mark" aria-hidden="true">W<i>&amp;</i>G</span>
+        <p>De la neige au <em>green.</em></p>
+        <small>White &amp; Green · Upcycling de tenues de ski ESF en équipement de golf premium</small>
+      </div>
+      <div class="footer-col">
+        <h3>Le site</h3>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#concept">Le concept</a></li>
+          <li><a href="#collection">La collection</a></li>
+          <li><a href="#clubs">Clubs &amp; entreprises</a></li>
+          <li><a href="#marche">Le marché</a></li>
+          <li><a href="#engagements">Nos engagements</a></li>
+          <li><a href="#equipe">L'équipe</a></li>
+          <li><a href="#devis">Demander un devis</a></li>
+          <li><a href="#indisponible" data-what="La boutique en ligne pour les particuliers n'est pas encore ouverte.">Boutique</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Sources</h3>
+        <ul>
+          <li><a href="https://www.ffgolf.org/la-federation/chiffres/chiffres-cles" target="_blank" rel="noopener">FFGolf, chiffres clés</a></li>
+          <li><a href="https://www.grandviewresearch.com/horizon/outlook/golf-apparel-market/france" target="_blank" rel="noopener">Grand View Research, France</a></li>
+          <li><a href="https://www.cbnews.fr/cb/seconde-main-on-vend-davantage-qu-on-achete" target="_blank" rel="noopener">CB News, seconde main</a></li>
+          <li><a href="https://www.ledauphine.com/montagne/2022/11/29/val-d-isere-a-l-esf-on-est-dans-les-starting-blocks" target="_blank" rel="noopener">Le Dauphiné, tenues ESF</a></li>
+          <li><a href="https://environment.ec.europa.eu/news/ban-destruction-unsold-clothes-and-shoes-enters-application-2026-07-17_en" target="_blank" rel="noopener">Commission européenne, invendus</a></li>
+          <li><a href="https://www.ecologie.gouv.fr/produits-textiles-tlc" target="_blank" rel="noopener">Ministère, filière REP textile</a></li>
+          <li><a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/allegations-environnementales-ce-quil-faut-retenir" target="_blank" rel="noopener">DGCCRF, allégations environnementales</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 White &amp; Green · Projet de création d'entreprise, équipe 25</span>
+      <span>Visuels : rendus de présentation réalisés pour le projet</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var header = document.getElementById('site-header');
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileNav = document.getElementById('mobile-nav');
+  var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a, .mobile-nav a'));
+  var current = null;
+
+  // En-tête : transparent seulement en haut de l'accueil
+  function updateHeader(){
+    var onHeroTop = current === 'accueil' && window.scrollY < 40 && mobileNav.hidden;
+    header.classList.toggle('is-solid', !onHeroTop);
+  }
+  window.addEventListener('scroll', updateHeader, {passive: true});
+
+  // Menu mobile
+  function closeMenu(){
+    mobileNav.hidden = true;
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.textContent = 'Menu';
+    updateHeader();
+  }
+  menuBtn.addEventListener('click', function(){
+    var open = mobileNav.hidden;
+    mobileNav.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.textContent = open ? 'Fermer' : 'Menu';
+    updateHeader();
+  });
+  mobileNav.addEventListener('click', function(e){ if (e.target.closest('a')) closeMenu(); });
+
+  // Routage : chaque entrée du menu est une page (#concept, #collection, …)
+  var unavailableContext = document.getElementById('unavailable-context');
+  var defaultContext = "Cette fonctionnalité n'est pas encore ouverte.";
+  var pendingContext = null;
+  var returnHash = 'accueil';
+  var returnScroll = null;
+  var restoreScroll = null;
+
+  function resolve(hash){
+    if (!hash || hash === 'top' || hash === 'accueil') return {view: 'accueil', anchor: null};
+    for (var i = 0; i < views.length; i++) if (views[i].id === hash) return {view: hash, anchor: null};
+    var el = document.getElementById(hash);
+    var owner = el && el.closest('[data-view]');
+    if (owner) return {view: owner.id, anchor: el};
+    return {view: 'accueil', anchor: null};
+  }
+
+  function route(){
+    var target = resolve(location.hash.slice(1));
+    var changed = current !== null && current !== target.view;
+    views.forEach(function(v){ v.hidden = v.id !== target.view; });
+    var view = document.getElementById(target.view);
+    if (changed) { view.classList.remove('is-entering'); void view.offsetWidth; view.classList.add('is-entering'); }
+    current = target.view;
+
+    navLinks.forEach(function(a){
+      var h = a.getAttribute('href').slice(1);
+      if (h === current && h !== 'indisponible') a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+
+    if (current === 'indisponible') {
+      unavailableContext.textContent = pendingContext || defaultContext;
+      pendingContext = null;
+    }
+
+    if (restoreScroll !== null) { window.scrollTo({top: restoreScroll, behavior: 'instant'}); restoreScroll = null; }
+    else if (target.anchor) target.anchor.scrollIntoView({behavior: 'instant'});
+    else window.scrollTo({top: 0, behavior: 'instant'});
+
+    if (changed && !target.anchor) {
+      var heading = view.querySelector('h1[tabindex="-1"]');
+      if (heading) heading.focus({preventScroll: true});
+    }
+    if (current === 'accueil') progress();
+    updateHeader();
+  }
+
+  document.addEventListener('click', function(e){
+    var link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    var hash = link.getAttribute('href');
+    if (hash === '#indisponible' && current !== 'indisponible') {
+      pendingContext = link.getAttribute('data-what');
+      returnHash = current || 'accueil';
+      returnScroll = window.scrollY;
+    }
+    // Lien vers la page déjà ouverte : on remonte en haut de cette page
+    if (hash === location.hash || (hash === '#accueil' && !location.hash)) {
+      e.preventDefault();
+      if (!mobileNav.hidden) closeMenu();
+      window.scrollTo({top: 0, behavior: 'instant'});
+    }
+  });
+
+  document.getElementById('back-btn').addEventListener('click', function(){
+    restoreScroll = returnScroll;
+    location.hash = returnHash;
+  });
+
+  document.getElementById('quote-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    pendingContext = "Votre demande de devis n'a pas été envoyée : les demandes ne sont pas encore ouvertes.";
+    returnHash = 'devis';
+    returnScroll = window.scrollY;
+    location.hash = 'indisponible';
+  });
+
+  // Galerie horizontale de l'accueil
+  var rail = document.getElementById('rail');
+  var bar = document.getElementById('rail-bar');
+  var prev = document.getElementById('rail-prev');
+  var next = document.getElementById('rail-next');
+  function stepSize(){
+    var card = rail.querySelector('.card');
+    var gap = parseFloat(getComputedStyle(rail).columnGap) || 24;
+    return card ? card.getBoundingClientRect().width + gap : 400;
+  }
+  function smooth(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+  function progress(){
+    var max = rail.scrollWidth - rail.clientWidth;
+    var p = max > 0 ? rail.scrollLeft / max : 1;
+    bar.style.transform = 'scaleX(' + (0.2 + 0.8 * p).toFixed(3) + ')';
+    prev.disabled = rail.scrollLeft < 4;
+    next.disabled = rail.scrollLeft > max - 4;
+  }
+  prev.addEventListener('click', function(){ rail.scrollBy({left: -stepSize(), behavior: smooth()}); });
+  next.addEventListener('click', function(){ rail.scrollBy({left: stepSize(), behavior: smooth()}); });
+  rail.addEventListener('scroll', progress, {passive: true});
+  window.addEventListener('resize', progress);
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
