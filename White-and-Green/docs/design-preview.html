@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>White &amp; Green · Système de design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+:root{
+  --nuit:#0B1324; --marine:#142140; --marine-2:#1C2C52;
+  --ivoire:#EEEAE1; --ivoire-2:#E3DDCF; --encre:#0E1A33; --encre-soft:#5B6375;
+  --laiton:#B89A5E; --laiton-clair:#D4BC8A; --feutre:#1E3A2B; --brume:#9AA3B5;
+  --filet-sombre:rgba(238,234,225,.14); --filet-clair:rgba(14,26,51,.16);
+  --ok:#6E9C78; --attention:#C9A25A; --erreur:#C0605A; --info:#7D95BF;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nuit);color:var(--ivoire);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(24px,4vw)}
+section{padding:120px 0;border-top:1px solid var(--filet-sombre)}
+.kicker{font:500 11px/1 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--laiton);display:flex;gap:14px;align-items:center}
+.kicker::before{content:"";width:36px;height:1px;background:var(--laiton)}
+h2.title{font:400 clamp(40px,5vw,64px)/1.02 var(--serif);margin:22px 0 56px;letter-spacing:-.01em}
+h2.title em{color:var(--laiton-clair)}
+.mono-mark{font-family:var(--serif);letter-spacing:-.02em}
+.mono-mark i{font-style:italic;margin:0 -.08em}
+
+/* Specimen */
+.spec{display:grid;gap:0}
+.spec-row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:36px 0;border-top:1px solid var(--filet-sombre);align-items:start}
+.spec-row .role{font:500 11px/1.5 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brume)}
+.spec-row .role b{display:block;color:var(--ivoire);letter-spacing:.04em;text-transform:none;font:400 15px/1.4 var(--sans);margin-top:6px}
+.hero-spec{font:400 clamp(64px,9vw,128px)/.92 var(--serif);letter-spacing:-.02em}
+.hero-spec em{color:var(--laiton-clair)}
+.body-spec{max-width:36em;color:#CFD3DC}
+.body-spec p{margin:0 0 14px}
+table{border-collapse:collapse;width:100%;max-width:640px;font:400 14px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 0;border-bottom:1px solid var(--filet-sombre)}
+th{font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--brume)}
+td.n{text-align:right}
+pre{margin:0;font:400 13px/1.7 var(--mono);color:#CFD3DC;background:var(--marine);padding:22px 24px;border-left:1px solid var(--laiton);overflow:auto}
+pre .k{color:var(--laiton-clair)}
+
+/* Palette */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--filet-sombre);border:1px solid var(--filet-sombre)}
+.sw{background:var(--nuit);display:grid}
+.sw .chip{height:120px}
+.sw .meta{padding:16px 18px 20px;display:grid;gap:4px}
+.sw .meta b{font:400 22px/1.1 var(--serif)}
+.sw .meta span{font:400 12px/1.4 var(--mono);color:var(--brume)}
+.sw .meta small{font-size:13px;color:#C3C8D2;line-height:1.45}
+.ui{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:72px}
+.ui h3{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brume);margin:0 0 22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{font:600 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:18px 28px;border:1px solid transparent;cursor:pointer;text-decoration:none;display:inline-flex;gap:12px;align-items:center}
+.btn-primary{background:var(--ivoire);color:var(--encre)}
+.btn-secondary{border-color:rgba(238,234,225,.45);color:var(--ivoire);background:transparent}
+.btn-ghost{padding:10px 0;border-bottom:1px solid var(--laiton);color:var(--ivoire);letter-spacing:.14em}
+.field{display:grid;gap:8px;margin-bottom:18px}
+.field label{font:500 10px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--brume)}
+.field input{background:transparent;border:0;border-bottom:1px solid rgba(238,234,225,.3);color:var(--ivoire);font:400 18px/1.4 var(--serif);padding:10px 0;outline:none}
+.field.focus input{border-bottom-color:var(--laiton)}
+.field.error input{border-bottom-color:var(--erreur)}
+.field .msg{font-size:13px;color:var(--erreur)}
+.alerts{display:grid;gap:10px}
+.alert{display:grid;grid-template-columns:10px 1fr;gap:14px;padding:14px 18px;background:var(--marine);font-size:14px;align-items:center}
+.alert i{width:8px;height:8px;border-radius:50%}
+.card{background:var(--ivoire);color:var(--encre);padding:0;display:grid;grid-template-columns:200px 1fr;margin-top:56px}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .c{padding:30px 32px;display:grid;gap:10px;align-content:start}
+.card .c .kicker{color:#8A7140}
+.card .c .kicker::before{background:#8A7140}
+.card h4{font:400 32px/1.05 var(--serif);margin:6px 0 0}
+.card p{margin:0;color:var(--encre-soft);font-size:15px}
+.card .btn-ghost{color:var(--encre);justify-self:start;margin-top:8px}
+
+/* Mockup */
+.mock{border:1px solid var(--filet-sombre);overflow:hidden}
+.m-hero{position:relative;height:620px;color:var(--ivoire)}
+.m-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.m-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,19,36,.55) 0%,rgba(11,19,36,0) 22%,rgba(11,19,36,0) 58%,rgba(11,19,36,.86) 100%)}
+.m-nav{position:absolute;inset:0 0 auto;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:26px 40px}
+.m-nav .mono-mark{font-size:28px}
+.m-nav nav{display:flex;gap:30px;font:500 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.m-foot{position:absolute;inset:auto 0 0;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:0 40px 38px}
+.m-foot .tag{font:400 italic 40px/1 var(--serif)}
+.m-foot .sub{font-size:14px;color:#D9DCE3;max-width:28em;margin-top:12px}
+.m-band{background:var(--nuit);padding:96px 64px;display:grid;grid-template-columns:5fr 7fr;gap:64px}
+.m-band .lead{font:400 38px/1.15 var(--serif)}
+.m-band .lead em{color:var(--laiton-clair)}
+.m-cat{background:var(--ivoire);color:var(--encre);padding:88px 64px}
+.m-cat .kicker{color:#8A7140}.m-cat .kicker::before{background:#8A7140}
+.m-cat h3{font:400 52px/1 var(--serif);margin:18px 0 48px}
+.m-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:28px}
+.m-item img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.m-item .row2{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid var(--filet-clair);padding-top:14px}
+.m-item b{font:400 24px/1.1 var(--serif)}
+.m-item span{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--encre-soft)}
+.m-quote{background:var(--marine);padding:96px 64px;display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:center}
+.m-quote blockquote{margin:0;font:400 italic 40px/1.2 var(--serif)}
+.m-quote cite{display:block;margin-top:20px;font:500 11px/1 var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--laiton)}
+.m-quote .num{font:400 120px/1 var(--serif);color:var(--laiton-clair)}
+.m-quote .num small{display:block;font:500 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--brume);margin-top:10px}
+.m-cta{background:var(--feutre);padding:96px 64px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+.m-cta h3{font:400 56px/1 var(--serif);margin:0}
+.m-cta h3 em{color:var(--laiton-clair)}
+.notes{margin-top:24px;font-size:14px;color:var(--brume);max-width:60em}
+@media (max-width:900px){
+  .spec-row,.ui,.m-band,.m-quote{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .m-grid{grid-template-columns:1fr}
+  .m-cta{flex-direction:column;align-items:flex-start}
+  .card{grid-template-columns:1fr}
+  .m-nav nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap" style="padding-top:64px;padding-bottom:24px">
+  <p class="kicker">Système de design · Club-house feutré</p>
+  <h1 style="font:400 clamp(48px,7vw,96px)/.95 var(--serif);margin:20px 0 16px">White <em style="color:var(--laiton-clair)">&amp;</em> Green</h1>
+  <p style="max-width:40em;color:#C3C8D2;margin:0">Aperçu du système proposé : typographies dans leur rôle, palette et composants, puis une maquette de l'accueil avec l'image paysage en plein écran.</p>
+</header>
+
+<!-- 1. Specimen typo -->
+<section>
+  <div class="wrap">
+    <p class="kicker">01 · Typographie</p>
+    <h2 class="title">Trois voix, <em>une maison.</em></h2>
+    <div class="spec">
+      <div class="spec-row">
+        <p class="role">Display · Titres<b>Instrument Serif</b></p>
+        <div class="hero-spec">De la neige<br>au <em>green.</em></div>
+      </div>
+      <div class="spec-row">
+        <p class="role">Texte courant<b>Instrument Sans</b></p>
+        <div class="body-spec">
+          <p>Dans les stations, les moniteurs de l'École du Ski Français changent de veste et de pantalon environ tous les deux ans. Ces vêtements sont faits pour durer : tissus déperlants, coutures renforcées, coupes techniques.</p>
+          <p>White &amp; Green leur offre une seconde saison sur les parcours, en séries limitées, aux couleurs de votre club.</p>
+        </div>
+      </div>
+      <div class="spec-row">
+        <p class="role">Données · Étiquettes<b>IBM Plex Mono</b></p>
+        <table>
+          <thead><tr><th>Indicateur</th><th>Source</th><th style="text-align:right">Valeur</th></tr></thead>
+          <tbody>
+            <tr><td>Licenciés FFGolf</td><td>FFGolf, 2025</td><td class="n">446 547</td></tr>
+            <tr><td>Structures golfiques</td><td>FFGolf, 2025</td><td class="n">733</td></tr>
+            <tr><td>Marché vêtement golf FR</td><td>Grand View, 2024</td><td class="n">77,5 M$</td></tr>
+            <tr><td>Part des hauts</td><td>Grand View, 2024</td><td class="n">40,65 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="spec-row">
+        <p class="role">Code · Jetons<b>IBM Plex Mono</b></p>
+<pre><span class="k">:root</span> {
+  --nuit: #0B1324;      <span class="k">/* fond du club-house */</span>
+  --ivoire: #EEEAE1;    <span class="k">/* broderie, pages catalogue */</span>
+  --laiton: #B89A5E;    <span class="k">/* filets, chiffres, plaques */</span>
+  --feutre: #1E3A2B;    <span class="k">/* le seul vert franc */</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Palette + composants -->
+<section>
+  <div class="wrap">
+    <p class="kicker">02 · Palette &amp; composants</p>
+    <h2 class="title">Le marine de la nuit, <em>le laiton des plaques.</em></h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:var(--nuit);border-bottom:1px solid var(--filet-sombre)"></div><div class="meta"><b>Nuit</b><span>#0B1324</span><small>Fond principal : le club-house le soir.</small></div></div>
+      <div class="sw"><div class="chip" style="background:var(--marine)"></div><div class="meta"><b>Marine</b><span>#142140</span><small>Bandeaux, surfaces : la couleur des produits.</small></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ivoire)"></div><div class="meta"><b>Ivoire</b><span>#EEEAE1</span><small>Texte sur fond nuit, pages catalogue.</small></div></div>
+      <div class="sw"><div class="chip" style="background:var(--laiton)"></div><div class="meta"><b>Laiton</b><span>#B89A5E</span><small>Accent rare : filets, chiffres, monogramme.</small></div></div>
+      <div class="sw"><div class="chip" style="background:var(--feutre)"></div><div class="meta"><b>Feutre</b><span>#1E3A2B</span><small>Le vert du tapis de jeu : bandeau devis seulement.</small></div></div>
+      <div class="sw"><div class="chip" style="background:var(--encre)"></div><div class="meta"><b>Encre</b><span>#0E1A33</span><small>Texte sur ivoire.</small></div></div>
+      <div class="sw"><div class="chip" style="background:var(--brume)"></div><div class="meta"><b>Brume</b><span>#9AA3B5</span><small>Texte secondaire sur fond nuit.</small></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ivoire-2)"></div><div class="meta"><b>Lin</b><span>#E3DDCF</span><small>Fond de carte sur ivoire.</small></div></div>
+    </div>
+
+    <div class="ui">
+      <div>
+        <h3>Boutons</h3>
+        <div class="row">
+          <a class="btn btn-primary" href="#">Demander un devis</a>
+          <a class="btn btn-secondary" href="#">Découvrir</a>
+          <a class="btn btn-ghost" href="#">Commander →</a>
+        </div>
+        <h3 style="margin-top:44px">Champs</h3>
+        <div class="field"><label>Nom de la structure</label><input value="Golf de…"></div>
+        <div class="field focus"><label>E-mail · focus</label><input value="contact@club"></div>
+        <div class="field error"><label>E-mail · erreur</label><input value="contact@"><span class="msg">Indiquez une adresse complète, par exemple nom@club.fr.</span></div>
+      </div>
+      <div>
+        <h3>Alertes</h3>
+        <div class="alerts">
+          <div class="alert"><i style="background:var(--ok)"></i>Lot n° 001 contrôlé : composition conforme.</div>
+          <div class="alert"><i style="background:var(--attention)"></i>Lot en attente d'analyse PFAS.</div>
+          <div class="alert"><i style="background:var(--erreur)"></i>Lot refusé : conformité non établie.</div>
+          <div class="alert"><i style="background:var(--info)"></i>Les commandes ouvriront au lancement commercial.</div>
+        </div>
+        <div class="card">
+          <img src="../site/images/coffret.jpg" alt="">
+          <div class="c">
+            <p class="kicker">Entreprises · Tournois</p>
+            <h4>Le Coffret Club</h4>
+            <p>Stylo, carnet, relève-pitch, marque-balles, serviette et mètre, pour les remises de prix.</p>
+            <a class="btn btn-ghost" href="#">Commander →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Mockup -->
+<section>
+  <div class="wrap">
+    <p class="kicker">03 · Maquette de l'accueil</p>
+    <h2 class="title">L'image d'abord, <em>le reste ensuite.</em></h2>
+    <div class="mock">
+      <div class="m-hero">
+        <img src="../site/images/hero-neige-green.jpg" alt="">
+        <div class="m-nav">
+          <span class="mono-mark">W<i>&amp;</i>G</span>
+          <nav><span>Le concept</span><span>Collection</span><span>Clubs</span><span>Engagements</span><span>Boutique</span></nav>
+          <a class="btn btn-secondary" style="padding:13px 20px" href="#">Devis</a>
+        </div>
+        <div class="m-foot">
+          <div>
+            <p class="tag" style="margin:0">De la neige au green.</p>
+            <p class="sub">Les tenues réformées des moniteurs ESF deviennent l'équipement de golf de votre club.</p>
+          </div>
+          <a class="btn btn-primary" href="#">Demander un devis</a>
+        </div>
+      </div>
+      <div class="m-band">
+        <p class="kicker">Le constat</p>
+        <p class="lead">Les moniteurs ESF changent de tenue tous les deux ans. Nous leur offrons <em>une seconde saison</em>, sur les greens.</p>
+      </div>
+      <div class="m-cat">
+        <p class="kicker">La collection Club</p>
+        <h3>Une gamme de parcours, née sur les pistes.</h3>
+        <div class="m-grid">
+          <div class="m-item"><img src="../site/images/polo-club.jpg" alt=""><div class="row2"><b>Le Polo Club</b><span>Commander →</span></div></div>
+          <div class="m-item"><img src="../site/images/pull-quart-zip.jpg" alt=""><div class="row2"><b>Le Pull quart-zip</b><span>Commander →</span></div></div>
+          <div class="m-item"><img src="../site/images/casquette-serviette.jpg" alt=""><div class="row2"><b>Casquette &amp; serviette</b><span>Commander →</span></div></div>
+        </div>
+      </div>
+      <div class="m-quote">
+        <div class="num">2<small>saisons de piste avant leur seconde vie</small></div>
+        <div>
+          <blockquote>« Nous voulions monter un vrai projet ensemble, et nous y impliquer complètement. »</blockquote>
+          <cite>L'équipe White &amp; Green</cite>
+        </div>
+      </div>
+      <div class="m-cta">
+        <h3>Parlons de <em>votre club.</em></h3>
+        <a class="btn btn-primary" href="#">Demander un devis</a>
+      </div>
+    </div>
+    <p class="notes">Sur mobile, l'image garde un cadre 4:5 pour que le logo W&amp;G reste entier ; le slogan et le bouton passent juste en dessous, sur fond nuit.</p>
+  </div>
+</section>
+
+</body>
+</html>
